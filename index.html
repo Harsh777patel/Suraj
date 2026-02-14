@@ -1,0 +1,319 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Intro Banner Styles */
+        .intro-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            cursor: pointer;
+            transition: opacity 0.7s ease-out, visibility 0.7s ease-out;
+        }
+        
+        .intro-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        .intro-content {
+            text-align: center;
+            padding: 2rem 1.5rem;
+            animation: bounceIn 0.8s ease-out;
+            max-width: 90%;
+        }
+        
+        .intro-content img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        .intro-content h1 {
+            font-size: clamp(1.5rem, 5vw, 2rem);
+            color: #be123c;
+            margin-bottom: 1rem;
+            font-weight: bold;
+            font-style: italic;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .intro-content p {
+            font-size: clamp(0.9rem, 4vw, 1.1rem);
+            color: #9f1239;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .intro-button {
+            background: linear-gradient(135deg, #ec4899 0%, #be123c 100%);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            font-size: clamp(0.9rem, 4vw, 1rem);
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .intro-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        .intro-button:active {
+            transform: scale(0.95);
+        }
+        
+        /* Main Content Styles */
+        .main-content {
+            transition: opacity 0.7s ease-out;
+            opacity: 1;
+            width: 100%;
+        }
+        
+        .main-content.hidden {
+            display: none;
+        }
+
+        .main-content img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .main-content h1 {
+            font-size: clamp(1.5rem, 6vw, 3rem);
+            word-break: break-word;
+        }
+
+        .main-content p {
+            font-size: clamp(0.875rem, 3vw, 1rem);
+            line-height: 1.6;
+        }
+
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+            gap: 0.75rem;
+        }
+
+        @media (min-width: 640px) {
+            .image-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1rem;
+            }
+        }
+        
+        @keyframes bounceIn {
+            from {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            10%, 30% { transform: scale(1.1); }
+            20%, 40%, 60%, 80% { transform: scale(0.95); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Mobile Optimizations */
+        @media (max-width: 640px) {
+            body {
+                font-size: 16px;
+            }
+
+            section {
+                padding: 1rem !important;
+            }
+
+            .container {
+                padding: 0 !important;
+            }
+
+            button a {
+                text-decoration: none;
+                color: white;
+            }
+
+            .hover\:scale-110 {
+                transition: transform 0.3s ease;
+            }
+
+            .hover\:scale-110:active {
+                transform: scale(1.05);
+            }
+        }
+    </style>
+
+</head>
+<body>
+
+<audio id="bgAudio" autoplay loop volume="0.5">
+  <source src="Elliot_James_Reay_-_I_Think_They_Call_This_Love__Official_Music_Video_(256k).mp3.mpeg" type="audio/mpeg">
+ 
+</audio>
+
+<!-- Intro Banner -->
+<div id="introOverlay" class="intro-overlay">
+    <div class="intro-content">
+        <h1>Happy Valentine's Day! 💕</h1>
+        <p>Click here to see something special for you...</p>
+        <button class="intro-button">Open Your Gift</button>
+    </div>
+</div>
+
+<!-- Main Content -->
+<div class="main-content">
+    <div>
+        <img src="ChatGPT.png" alt="ChatGPT">
+    </div>
+
+    <main>
+        <article>
+            <section class="py-6 md:py-10 px-4">
+                <div class="container mx-auto max-w-6xl">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-4">
+                            <h1 class="duration-500 font-italic">Ms. Shipya 💕</h1>
+                            <h1 class="font-italic"> Love 💕 Suraj</h1>
+                            <h1 class="font-italic">Cuteeeee💕</h1>
+
+                            <p class="font-italic duration-500">The way you say "cuteeeee" really melts my heart. I have a crush on you since the first day🤧 —your smile, your voice heals my heart just as gently as you heal your patients. The kindness you show to everyone around you makes me fall for you even more every day. There is something about you that makes even ordinary moments special for me ❤️.</p>
+
+                            <div class="image-grid">
+                                <div class="w-full aspect-square">
+                                    <img src="image.png" class="w-full h-full object-cover rounded" alt="Image" />
+                                </div>
+                                <div class="w-full aspect-square">
+                                    <img src="image copy.png" class="w-full h-full object-cover rounded" alt="Image Copy" />
+                                </div>
+                                <div class="w-full aspect-square">
+                                    <img src="image copy 4.png" class="w-full h-full object-cover rounded" alt="Image Copy 4" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <img src="WhatsApp Image 2026-02-13 at 7.56.05 PM.jpeg" class="w-full h-auto object-cover rounded" alt="WhatsApp Image">
+                            <p class="font-italic duration-500 px-3 py-3 md:px-6 md:py-5">I know you don't even know me properly. But I'm sure if you spend some time with me, you'll fall in love with me too. And I also know this is all happening very quickly, but I can't lose you. I can't let someone else come along and take you away from me. But you can take your time. We can be good friends first, and then you can decide.
+                                <button class="w-full md:w-auto px-6 py-2 mt-4 bg-gradient-to-br from-pink-500 to-pink-700 text-white rounded-md font-italic hover:opacity-90 transition-opacity">
+                                    <a href="vell.html" style="text-decoration: none; color: white; display: block;">Click Here</a>
+                                </button>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </article>
+
+        <article>
+            <section class="bg-pink-100 py-8 md:py-12 px-4">
+                <div class="container mx-auto max-w-6xl">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                        <div class="flex flex-wrap gap-3 justify-center md:justify-start">
+                            <img src="image copy 3.png" class="w-32 h-32 md:w-40 md:h-40 object-cover rounded-lg" alt="Image Copy 3">
+                            <img src="image copy 2.png" class="w-32 h-32 md:w-40 md:h-40 object-cover rounded-lg" alt="Image Copy 2">
+                          <img src="last.jpeg" class="w-32 h-32 md:w-40 md:h-40 object-cover rounded-lg" alt="Image Copy 2">
+
+                        </div>
+
+                        <div class="space-y-4">
+                            <h1 class="duration-500 font-italic text-center md:text-left">To Be Honest</h1>
+                            <p class="font-italic duration-500 text-center md:text-left">
+                                I haven't been able to sleep at all these days.<br>
+                                I don't know what kind of spell you've cast on me.<br>
+                                I won't make any grand promises, But I can say that I will love you more than you expect.<br>
+                                I will always take care of you 👉👈❤️
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </article>
+    </main>
+</div>
+
+<footer></footer>
+
+<script>
+    const bgAudio = document.getElementById('bgAudio');
+    const introOverlay = document.getElementById('introOverlay');
+    const mainContent = document.querySelector('.main-content');
+    const introButton = document.querySelector('.intro-button');
+    
+    function playAudio() {
+        bgAudio.volume = 0.5;
+        bgAudio.play().catch(error => {
+            console.log('Audio playback error:', error);
+        });
+    }
+    
+    // Play audio on page load
+    window.addEventListener('load', function() {
+        playAudio();
+    });
+    
+    function showMainContent() {
+        introOverlay.classList.add('hidden');
+        mainContent.classList.remove('hidden');
+        playAudio(); // Ensure audio continues playing
+    }
+    
+    introButton.addEventListener('click', showMainContent);
+    introOverlay.addEventListener('click', showMainContent);
+    
+    // Allow audio to play on user interaction
+    document.addEventListener('click', function playOnInteraction() {
+        playAudio();
+        document.removeEventListener('click', playOnInteraction);
+    }, { once: true });
+
+    // Pause audio when tab is hidden, resume when visible
+    document.addEventListener('visibilitychange', function() {
+        if (document.hidden) {
+            bgAudio.pause();
+        } else {
+            playAudio();
+        }
+    });
+</script>
+
+</body>
+</html>
